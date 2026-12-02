@@ -20,10 +20,10 @@ in → Allow.
 
 ## Claude Code
 ```
-/plugin marketplace add kpempund/voice8-skills
-/plugin install voice8
+/plugin install voice8 --marketplace kpempund/voice8-skills
 ```
-The plugin adds the server and the skill. Then `/mcp` → voice8 → Authenticate →
+On Claude Code older than 2.1.275, run `/plugin marketplace add kpempund/voice8-skills`
+then `/plugin install voice8`. The plugin adds the server and the skill. Then `/mcp` → voice8 → Authenticate →
 sign in → Allow.
 
 ## Codex (and other coding agents)
