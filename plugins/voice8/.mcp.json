@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "voice8": {
+      "type": "http",
+      "url": "https://mcp.voice8-beryl8.com/mcp"
+    }
+  }
+}
