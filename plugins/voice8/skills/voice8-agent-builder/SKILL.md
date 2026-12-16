@@ -50,6 +50,12 @@ Details: `references/flow-and-conditions.md`.
 3. **Propose before building.** Show a short plan in chat: a table of steps
    (name · goal · done when · next), the variables, the knowledge, and the
    settings you'll write. Get a yes.
+   When one step handles several kinds of request (book, change, cancel), check
+   what each kind needs. Changing or cancelling something that exists needs it
+   identified first, such as the date of the current booking; a new booking
+   needs the new preference; a change needs both. Collect per kind and name
+   variables for what they hold (`CurrentAppointmentDay`, `NewPreferredDay`).
+   If the brief doesn't say, ask in the plan.
 4. **Build.** Add knowledge first (`add_knowledge`) so mentions resolve. Then make
    one `save_agent` call with the flow, variables and settings. Always pass the
    `baseVersion` from your last read; each write returns the new one.
@@ -80,7 +86,9 @@ Details: `references/flow-and-conditions.md`.
 - On a 409 (stale version): re-read with `get_agent`, re-apply your change, then
   save again. Never overwrite someone else's edit blindly.
 - Write bot-facing text in the language the bot speaks. Match the existing
-  agent's language and the person's.
+  agent's language and the person's. After changing the greeting or steps to
+  another language, check the agent's Language setting (`language`) and offer
+  to change it to match.
 - Don't re-teach the bot what the platform already does: one question at a time,
   short sentences, reading numbers, codes, dates and times aloud, saying "one
   moment" before a lookup, answering only from knowledge, how to end, transfer
@@ -112,6 +120,10 @@ Read the one you need, or call `get_guide(topic)` if the files aren't available:
 | `references/variables-and-knowledge.md` | `variables-knowledge` | Defining variables, adding or editing knowledge |
 | `references/improving-from-calls.md` | `improving` | Reading call logs to find and fix problems |
 | `references/example-agent.md` | `example` | A complete Thai agent to copy from |
+| `references/evaluating.md` | `evaluation` | Writing test cases, running an evaluation, reading its results and fixing the agent |
+| `references/testing-a-fix.md` | `testing` | Before you test a fix in a chat: read it first |
+| `references/eval-customer.md` | — | Never; the server fills it in as the simulated customer's brief |
+| `references/eval-judge.md` | — | Never; the server fills it in as the judge's brief |
 
 ## Tools
 
@@ -126,6 +138,11 @@ Read the one you need, or call `get_guide(topic)` if the files aren't available:
 | `add_knowledge`, `edit_knowledge` | Add text or Markdown; edit text or Markdown |
 | `start_pdf_upload`, `finish_pdf_upload` | Upload or replace a PDF (apps that can run `curl` only) |
 | `list_calls`, `get_call`, `get_call_stats` | Read call logs |
+| `list_test_cases`, `get_eval_coverage`, `get_evaluation` | Read test cases, what they don't cover yet, and an evaluation run's results |
+| `save_test_case`, `flag_test_case`, `retire_test_case`, `mark_not_testable` | Write test cases an AI owns; flag a person's case for review; mark a gap not testable |
+| `start_agent_chat`, `send_agent_chat`, `end_agent_chat` | Chat with the saved agent as the customer to reproduce a problem and check a fix; read topic `testing` first |
+| `run_evaluation` | Start an evaluation run of the saved version (Sona only) |
+| `start_evaluation`, `start_test_conversation`, `send_test_message`, `get_test_conversation`, `submit_judgement` | Run an evaluation yourself: play each customer and judge each conversation (assistants only) |
 
 The person chose which of these you may use when they connected. If a tool is
 missing, that permission wasn't granted. Say which permission they'd need. To

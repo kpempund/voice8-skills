@@ -76,7 +76,8 @@ The greeting lives on the start node, not in Settings. See `writing-steps.md`.
 
 `th`, `en` or `id`; the default is `th`. The bot speaks it by default and
 switches if the caller clearly speaks another language. Write bot-facing text in
-this language.
+this language. When the greeting or steps move to another language, offer to
+change this setting with them.
 
 ## Name, description and picture (`labels`)
 
